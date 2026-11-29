@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 2,
+  "id": "genui",
+  "version": "0.1.2",
+  "author": "zxd-666",
+  "repository": "https://github.com/zxd-666/codexhost-genui",
+  "name": { "en": "GenUI", "zh-CN": "交互组件" },
+  "description": { "en": "Interactive tables, charts and forms inside Web replies.", "zh-CN": "在 Web 回复中显示可交互的表格、图表和表单。" },
+  "details": {
+    "en": "Render codex-ui JSON fences in assistant replies. Sort and filter tables locally, view bar and line charts, and fill form results into the current chat draft. Nothing is sent automatically. Includes an Agent guide; no backend or external scripts. Web only. The pale green panel-and-pointer icon follows the Zhangzhang design specification.",
+    "zh-CN": "将助手回复中的 codex-ui JSON 代码块显示为交互组件。支持表格排序筛选、柱状图和折线图、表单与选择项，将操作结果填入当前聊天草稿，由你检查后发送。附 Agent 使用说明，无后台进程，不加载外部脚本。仅支持 Web。图标采用张张设计规范的浅绿底、白色面板和品牌绿线条。"
+  },
+  "categories": ["interface", "tools"],
+  "icon": "assets/icon.png",
+  "screenshots": ["assets/preview-light.png", "assets/preview-dark.png", "assets/preview-mobile.png"],
+  "web": { "apiVersion": 1, "entry": "web/index.mjs", "style": "web/style.css" }
+}

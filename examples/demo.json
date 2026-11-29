@@ -1,0 +1,22 @@
+{
+  "$schema": "codex-ui",
+  "title": "交互组件示例",
+  "items": [
+    { "type": "text", "text": "表格可本地排序筛选。填写下方选项，再将结果填入聊天输入框。" },
+    { "type": "row", "items": [
+      { "type": "stat", "label": "本月订单", "value": "1,024", "delta": "+12.4%" },
+      { "type": "stat", "label": "平均处理时长", "value": "2.8 小时" },
+      { "type": "progress", "label": "目标完成率", "value": 82 }
+    ] },
+    { "type": "table", "title": "服务表现", "columns": [{ "key": "name", "label": "服务" }, { "key": "orders", "label": "订单数" }, { "key": "rate", "label": "完成率" }], "rows": [
+      { "name": "申报", "orders": "1,024", "rate": "92%" },
+      { "name": "查验", "orders": "256", "rate": "85%" },
+      { "name": "放行", "orders": "768", "rate": "98%" }
+    ] },
+    { "type": "chart", "title": "每周订单", "kind": "bar", "data": [{ "label": "第一周", "value": 180 }, { "label": "第二周", "value": 260 }, { "label": "第三周", "value": 224 }, { "label": "第四周", "value": 360 }] },
+    { "type": "select", "name": "service", "label": "深入分析的服务", "required": true, "options": ["申报", "查验", "放行"] },
+    { "type": "textarea", "name": "question", "label": "关注的问题", "placeholder": "例如：为什么查验完成率偏低？" },
+    { "type": "slider", "name": "days", "label": "分析天数", "min": 1, "max": 30, "value": 7 },
+    { "type": "submit", "label": "继续分析", "action": "analyze-service" }
+  ]
+}

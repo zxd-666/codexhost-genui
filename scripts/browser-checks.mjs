@@ -1,0 +1,16 @@
+import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
+const root = new URL("../", import.meta.url);
+const demo = JSON.parse(await readFile(new URL("examples/demo.json", root), "utf8"));
+const template = await readFile(new URL("tests/browser-checks.js", root), "utf8");
+await mkdir(new URL("output/playwright", root), { recursive: true });
+const output = new URL("output/playwright/browser-checks.js", root);
+await writeFile(output, template.replace("__GENUI_DEMO__", JSON.stringify(demo)));
+const cli = `${homedir()}/.codex/skills/playwright/scripts/playwright_cli.sh`;
+const result = spawnSync(cli, ["-s=genui", "run-code", "--filename", fileURLToPath(output)], { cwd: fileURLToPath(root), encoding: "utf8" });
+const text = (result.stdout ?? "") + (result.stderr ?? "");
+await writeFile(new URL("output/playwright/browser-checks.log", root), text);
+process.stdout.write(text.split("### Ran Playwright code")[0] || text);
+process.exit(result.status ?? 1);

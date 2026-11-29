@@ -1,0 +1,4 @@
+output/
+releases/
+.playwright-cli/
+.DS_Store

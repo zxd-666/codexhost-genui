@@ -1,0 +1,59 @@
+/* Embedded surface: only codexhost palette variables. Prefix: gui-. */
+[data-cx-ext-genui-source]:not([data-cx-ext-genui-show-source]) > :not([data-cx-web-ext-mount="genui"]) { display: none !important; }
+[data-cx-web-ext-mount="genui"] { min-width: 0; max-width: 100%; }
+.gui-root {
+  /* Same mapping as upstream native-extensions/surface.module.css; the
+     conversation region itself does not provide --cx-page-* variables. */
+  --cx-page-bg: var(--dsw-alias-bg-layer-1);
+  --cx-page-surface: var(--dsw-alias-bg-layer-2);
+  --cx-page-text: var(--dsw-alias-label-primary);
+  --cx-page-text-muted: var(--dsw-alias-label-secondary);
+  --cx-page-border: var(--dsw-alias-border-l2);
+  --cx-page-accent: var(--dsw-alias-state-business-primary);
+  --cx-page-danger: var(--dsw-alias-state-error-primary);
+  --cx-page-radius: var(--dsw-radius-md);
+  color: var(--cx-page-text); background: var(--cx-page-surface); border: 1px solid var(--cx-page-border); border-radius: var(--cx-page-radius); padding: 16px; font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; min-width: 0; overflow-wrap: anywhere;
+}
+.gui-root *, .gui-root *::before, .gui-root *::after { box-sizing: border-box; }
+.gui-root button, .gui-root input, .gui-root textarea, .gui-root select { font: inherit; color: var(--cx-page-text); }
+.gui-root button { cursor: pointer; }
+.gui-root button:disabled { cursor: default; opacity: .5; }
+.gui-root :focus-visible { outline: 2px solid var(--cx-page-accent); outline-offset: 2px; }
+.gui-title { margin: 0 0 16px; font-size: 17px; font-weight: 600; }
+.gui-heading { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.gui-node { min-width: 0; margin-block: 12px; }
+.gui-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.gui-row > .gui-node { flex: 1 1 160px; margin-block: 0; }
+.gui-card { border: 1px solid var(--cx-page-border); border-radius: var(--cx-page-radius); padding: 12px; }
+.gui-text { white-space: pre-wrap; margin: 0; }
+.gui-caption, .gui-status { font-size: 12px; color: var(--cx-page-text-muted); margin: 6px 0; }
+.gui-status:empty { display: none; }
+.gui-stat-value { font-size: 26px; font-weight: 600; line-height: 1.4; }
+.gui-root progress { accent-color: var(--cx-page-accent); width: 100%; height: 8px; }
+.gui-scroll { overflow-x: auto; max-width: 100%; }
+.gui-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.gui-table th, .gui-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--cx-page-border); min-width: 90px; max-width: 360px; white-space: pre-wrap; vertical-align: top; }
+.gui-table th { background: var(--cx-page-bg); }
+.gui-table th button { border: 0; background: transparent; padding: 6px 0; min-height: 32px; text-align: start; font-weight: 500; width: 100%; }
+.gui-filter, .gui-field > input:not([type="checkbox"]):not([type="range"]), .gui-field > textarea, .gui-field > select { width: 100%; border: 1px solid var(--cx-page-border); background: var(--cx-page-bg); border-radius: var(--cx-page-radius); padding: 8px 10px; min-height: 40px; }
+.gui-filter { margin-bottom: 8px; }
+.gui-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; border: 0; padding: 0; }
+.gui-label { font-weight: 500; }
+.gui-option { display: flex; gap: 8px; align-items: center; min-height: 36px; }
+.gui-field input[type="checkbox"], .gui-field input[type="radio"], .gui-field input[type="range"] { accent-color: var(--cx-page-accent); }
+.gui-field input[type="checkbox"] { align-self: flex-start; width: 18px; height: 18px; }
+.gui-action, .gui-source-button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--cx-page-border); border-radius: var(--cx-page-radius); background: var(--cx-page-bg); }
+.gui-action { color: var(--cx-page-accent) !important; }
+.gui-source-button { font-size: 12px !important; color: var(--cx-page-text-muted) !important; margin-top: 8px; }
+.gui-error { color: var(--cx-page-danger); margin: 0; }
+.gui-chart { display: block; max-width: none; }
+.gui-axis { stroke: var(--cx-page-border); }
+.gui-bar { fill: var(--cx-page-accent); }
+.gui-line { stroke: var(--cx-page-accent); stroke-width: 2; }
+.gui-value { fill: var(--cx-page-text); font-size: 12px; }
+.gui-tick { fill: var(--cx-page-text-muted); font-size: 12px; }
+.gui-data { font-size: 12px; color: var(--cx-page-text-muted); }
+.gui-data summary { cursor: pointer; padding: 6px 0; }
+.gui-values { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+.gui-values dd { margin: 0; }
+@media (max-width: 600px) { .gui-root { padding: 12px; } .gui-action, .gui-source-button, .gui-table th button, .gui-option { min-height: 44px; } .gui-row { gap: 12px; } }

@@ -1,0 +1,11 @@
+import { readFile, mkdir } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+const cwd = fileURLToPath(new URL("..", import.meta.url));
+const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url), "utf8"));
+await mkdir(new URL("../releases", import.meta.url), { recursive: true });
+const filename = `releases/genui-${manifest.version}.zip`;
+const result = spawnSync("zip", ["-rX", filename, "manifest.json", "web", "shared", "assets", "AGENT-GUIDE.md", "README.md", "VALIDATION.md", "examples"], { cwd, stdio: "inherit" });
+if (result.status !== 0) process.exit(result.status ?? 1);
+const check = spawnSync("unzip", ["-t", filename], { cwd, stdio: "inherit" });
+process.exit(check.status ?? 1);
