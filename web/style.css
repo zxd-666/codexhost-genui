@@ -57,3 +57,18 @@
 .gui-values { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
 .gui-values dd { margin: 0; }
 @media (max-width: 600px) { .gui-root { padding: 12px; } .gui-action, .gui-source-button, .gui-table th button, .gui-option { min-height: 44px; } .gui-row { gap: 12px; } }
+
+/* Desktop v1 uses data-cx-<id>-* markers and the native Desktop palette
+   from desktop-extension-surface.ts. A plain pre may also host the card. */
+[data-cx-genui-source]:not([data-cx-genui-show-source]) > :not(.gui-desktop) { display: none !important; }
+.gui-desktop { display: block; width: 100%; min-width: 0; white-space: normal; text-align: start; }
+.gui-desktop .gui-root {
+  --cx-page-bg: var(--settings-bg, var(--color-background-default, Canvas));
+  --cx-page-surface: var(--settings-surface, var(--color-background-surface, light-dark(#f6f6f6, #262626)));
+  --cx-page-text: var(--settings-text, var(--color-text-primary, CanvasText));
+  --cx-page-text-muted: var(--settings-muted, var(--color-text-secondary, light-dark(#676767, #a1a1a1)));
+  --cx-page-border: var(--settings-border, var(--color-border-default, light-dark(#dedede, #454545)));
+  --cx-page-accent: var(--settings-focus, var(--color-text-info, light-dark(#0b75d1, #339cff)));
+  --cx-page-danger: var(--settings-danger, var(--color-text-danger, light-dark(#b42318, #f87171)));
+  --cx-page-radius: 12px;
+}
